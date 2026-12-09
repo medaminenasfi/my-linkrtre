@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mohamed Amine Nasfi | Links</title>
+  <meta name="description" content="Full-Stack Developer: portfolio, CV, LinkedIn, GitHub and contact.">
+  <meta name="theme-color" content="#0b0d12">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Apply the saved theme and language before the page paints (no dark flash in light mode) -->
+  <script>
+    try {
+      var r = document.documentElement, t = localStorage.getItem('ml-theme'), l = localStorage.getItem('ml-lang');
+      r.dataset.theme = t === 'light' ? 'light' : 'dark';
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f5f6fa';
+      if (l === 'ar') { r.lang = 'ar'; r.dir = 'rtl'; }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

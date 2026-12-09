@@ -1,0 +1,113 @@
+<!-- ============ INTRO: white business card ============
+     rise in → monogram + loading line → lifted flip → photo flies into the page.
+     Tap or press any key to skip. -->
+@if (phase() !== 'done') {
+  <div class="intro" [class.leaving]="phase() === 'leaving'" aria-hidden="true" (click)="open()">
+    <div class="spot"></div>
+
+    <div class="stage">
+      <div class="scene">
+        <div class="card3d" [class.flipped]="phase() !== 'front'">
+          <div class="face front">
+            <div class="mono">
+              @for (ch of profile.initials.split(''); track $index) {
+                <span class="ch" [style.--d]="$index">{{ ch }}</span>
+              }
+            </div>
+            <div class="tag">{{ t(profile.role) }}</div>
+            <div class="bar"><i></i></div>
+          </div>
+
+          <div class="face back">
+            <div class="back-avatar" [style.view-transition-name]="'avatar'">
+              <ng-container *ngTemplateOutlet="avatar; context: { size: 72 }" />
+            </div>
+            <div class="back-text">
+              <h2>{{ profile.name }}</h2>
+              <p>{{ t(profile.role) }}</p>            </div>
+          </div>
+        </div>
+      </div>
+      <div class="floor"></div>
+    </div>
+  </div>
+}
+
+<!-- ============ TOP BAR: language + theme ============ -->
+<div class="toolbar" [class.ready]="ready()">
+  <div class="langs" role="group" [attr.aria-label]="t(ui.language)" [style.--idx]="langIndex()">
+    <span class="pill" aria-hidden="true"></span>
+    @for (l of langs; track l.code) {
+      <button type="button" [class.on]="lang() === l.code" [attr.aria-pressed]="lang() === l.code"
+              [attr.lang]="l.code" [title]="l.name" (click)="lang.set(l.code)">{{ l.label }}</button>
+    }
+  </div>
+  <button type="button" class="theme" (click)="toggleTheme($event)"
+          [attr.aria-label]="theme() === 'dark' ? t(ui.toLight) : t(ui.toDark)"
+          [title]="theme() === 'dark' ? t(ui.toLight) : t(ui.toDark)">
+    <!-- re-created on every switch so the icon spins in -->
+    @for (th of [theme()]; track th) {
+      <app-icon class="spin-in" [name]="th === 'dark' ? 'sun' : 'moon'" />
+    }
+  </button>
+</div>
+
+<!-- ============ LINKS PAGE ============ -->
+<main [class.ready]="ready()">
+  <header class="hero">
+    <!-- the card's photo morphs into this one (no fade-in of its own) -->
+    <div class="hero-avatar" [class.fade]="!morphing" [style.view-transition-name]="phase() === 'done' ? 'avatar' : 'none'">
+      <ng-container *ngTemplateOutlet="avatar; context: { size: 104 }" />
+    </div>
+
+    <h1 class="reveal" style="--i: 1">{{ profile.name }}</h1>
+    <p class="role reveal" style="--i: 1"><bdi>{{ t(profile.role) }}</bdi> <span>·</span> <bdi>{{ profile.stack }}</bdi></p>
+
+    @if (profile.available) {
+      <span class="status reveal" style="--i: 2"><i></i>{{ t(ui.available) }}</span>
+    }
+
+    <p class="bio reveal" style="--i: 2">{{ t(profile.bio) }}</p>
+
+    <nav class="socials reveal" style="--i: 3" [attr.aria-label]="t(ui.socials)">
+      @for (s of socials; track s.url) {
+        <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="t(s.name)" [title]="t(s.name)"
+           [style.--brand]="brand(s.icon)">
+          <app-icon [name]="s.icon" />
+        </a>
+      }
+    </nav>
+  </header>
+
+  <section class="links" [attr.aria-label]="t(ui.links)">
+    @for (l of links; track l.url; let i = $index) {
+      <a class="link reveal" [style.--i]="i + 4" [style.--brand]="brand(l.icon)"
+         [href]="l.url" target="_blank" rel="noopener">
+        <span class="tile"><app-icon [name]="l.icon" /></span>
+        <span class="text">
+          <span class="t">{{ t(l.title) }}</span>
+          <span class="d">{{ t(l.desc) }}</span>
+        </span>
+        <span class="go"><app-icon name="arrow" /></span>
+      </a>
+    }
+  </section>
+
+  <footer class="reveal" style="--i: 9">
+    <a class="credit" [href]="creditUrl" target="_blank" rel="noopener">
+      {{ t(ui.credit) }} <strong dir="ltr">MA.dev</strong>
+      <app-icon name="arrow" />
+    </a>
+  </footer>
+</main>
+
+<!-- Avatar with initials fallback, used on the card and the page -->
+<ng-template #avatar let-size="size">
+  @if (!photoFailed()) {
+    <img class="avatar" [src]="profile.photo" [alt]="profile.name" [width]="size" [height]="size"
+         [style.width.px]="size" [style.height.px]="size" (error)="photoFailed.set(true)" />
+  } @else {
+    <span class="avatar initials" [style.width.px]="size" [style.height.px]="size"
+          [style.fontSize.px]="size * 0.36">{{ profile.initials }}</span>
+  }
+</ng-template>

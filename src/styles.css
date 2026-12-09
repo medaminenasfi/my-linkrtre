@@ -1,0 +1,74 @@
+/* Dark is the default theme */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --card: #141821;
+  --line: #242a37;
+  --text: #eef1f7;
+  --muted: #9aa3b5;
+  --soft: rgba(255, 255, 255, 0.06);
+  --accent: #4f8cff;
+  --accent-2: #8b5cf6;
+  --ok: #7ee2a8;
+  --glow-1: rgba(79, 140, 255, 0.22);
+  --glow-2: rgba(139, 92, 246, 0.2);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --intro-bg: #0b0d12;
+  --track: rgba(20, 24, 33, 0.8);
+  --pill: rgba(255, 255, 255, 0.1);
+  --pill-shadow: none;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --line: #e3e6ee;
+  --text: #11141b;
+  --muted: #5f6878;
+  --soft: rgba(15, 18, 25, 0.05);
+  --ok: #138a4b;
+  --glow-1: rgba(79, 140, 255, 0.14);
+  --glow-2: rgba(139, 92, 246, 0.12);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px -6px rgba(16, 24, 40, 0.08);
+  --intro-bg: #e4e8f0; /* a bit darker so the white card stands out */
+  --track: #eceff5;
+  --pill: #ffffff;
+  --pill-shadow: 0 1px 3px rgba(16, 24, 40, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* theme switch: circle reveal (see toggleTheme) */
+html.vt-theme::view-transition-old(root),
+html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* intro exit: the card photo flies into the page photo, the rest cross-fades */
+html.vt-intro::view-transition-group(avatar) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+}
+html.vt-intro::view-transition-old(root) { animation: vt-out 0.3s cubic-bezier(0.4, 0, 1, 1) both; }
+html.vt-intro::view-transition-new(root) { animation: vt-in 0.45s ease 0.25s both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes vt-in { from { opacity: 0; } }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(600px 400px at 10% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(500px 400px at 110% 110%, var(--glow-2), transparent 60%);
+}
