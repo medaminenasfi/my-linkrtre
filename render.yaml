@@ -1,0 +1,19 @@
+# Render Blueprint: free static site (no sleeping, global CDN)
+# The service name becomes the address: https://mohamedamine-nasfi.onrender.com
+services:
+  - type: web
+    name: mohamedamine-nasfi
+    runtime: static
+    buildCommand: npm ci && npx ng build
+    staticPublishPath: dist/my-links/browser
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*.png
+        name: Cache-Control
+        value: public, max-age=604800
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

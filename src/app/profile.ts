@@ -17,9 +17,7 @@ export const LANGS: { code: Lang; label: string; name: string; dir: 'ltr' | 'rtl
 export const PROFILE = {
   name: 'Mohamed Amine Nasfi',
   initials: 'MA',
-  // Better: put your photo in the "public" folder as avatar.jpg and use 'avatar.jpg'
-  photo:
-    'https://ugc.production.linktr.ee/0d597357-c688-44c0-a367-8c4efe4326a0_linktree-cropped-8BFBE5DA-098A-4455-AB25-0097A38D816F.jpeg?io=true&size=avatar-v3_0',
+  photo: 'avatar.jpg', // in the "public" folder: replace that file to change your photo
   stack: 'MERN · Angular',
   available: true, // shows the green "Open to freelance" badge
   role: {
@@ -92,9 +90,11 @@ export interface SocialItem {
 }
 
 export const SOCIALS: SocialItem[] = [
-  { name: { en: 'Email', fr: 'E-mail', ar: 'البريد الإلكتروني' }, url: 'mailto:YOUR_EMAIL@example.com', icon: 'mail' }, // TODO
-  { name: { en: 'WhatsApp', fr: 'WhatsApp', ar: 'واتساب' }, url: 'https://wa.me/216XXXXXXXX', icon: 'whatsapp' }, // TODO: number with country code, no +
-  { name: { en: 'Instagram', fr: 'Instagram', ar: 'إنستغرام' }, url: 'https://instagram.com/YOUR_USERNAME', icon: 'instagram' }, // TODO
+  { name: { en: 'Email', fr: 'E-mail', ar: 'البريد الإلكتروني' }, url: 'mailto:medaminenasfy@gmail.com', icon: 'mail' },
+  { name: { en: 'Call', fr: 'Appeler', ar: 'اتصال' }, url: 'tel:+21627711810', icon: 'phone' },
+  { name: { en: 'WhatsApp', fr: 'WhatsApp', ar: 'واتساب' }, url: 'https://wa.me/21627711810', icon: 'whatsapp' },
+  // Instagram: remove the // below and put your username to show it
+  // { name: { en: 'Instagram', fr: 'Instagram', ar: 'إنستغرام' }, url: 'https://instagram.com/YOUR_USERNAME', icon: 'instagram' },
   { name: { en: 'Upwork', fr: 'Upwork', ar: 'Upwork' }, url: 'https://www.upwork.com/freelancers/~017cad0a2a355873b2?mp_source=share', icon: 'upwork' },
   { name: { en: 'GitHub', fr: 'GitHub', ar: 'GitHub' }, url: 'https://github.com/medaminenasfi', icon: 'github' },
   { name: { en: 'LinkedIn', fr: 'LinkedIn', ar: 'LinkedIn' }, url: 'https://www.linkedin.com/in/mohamed-amine-nasfi', icon: 'linkedin' },

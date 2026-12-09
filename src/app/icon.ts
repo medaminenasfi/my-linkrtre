@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export type IconName =
   | 'portfolio'
   | 'upwork'
+  | 'phone'
   | 'sun'
   | 'moon'
   | 'linkedin'
@@ -37,6 +38,11 @@ export type IconName =
             <circle cx="8.5" cy="6.25" r=".4" />
             <path d="M8 21h8M12 18v3" />
             <path d="m10 11.5-2 1.75 2 1.75M14 11.5l2 1.75-2 1.75" />
+          </g>
+        }
+        @case ('phone') {
+          <g class="o">
+            <path d="M5 3.5h3.2l1.6 4.2-2.1 1.3a11 11 0 0 0 5.3 5.3l1.3-2.1 4.2 1.6V17a3 3 0 0 1-3.2 3A15.5 15.5 0 0 1 2 6.7 3 3 0 0 1 5 3.5z" />
           </g>
         }
         @case ('sun') {

@@ -28,6 +28,7 @@ const BRAND: Record<string, string> = {
   linkedin: '#0a66c2',
   github: '#24292f',
   mail: '#ea4335',
+  phone: '#0ea5e9',
   whatsapp: '#25d366',
   instagram: '#e1306c',
 };
