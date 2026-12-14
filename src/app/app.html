@@ -75,7 +75,7 @@
 
     <nav class="socials reveal" style="--i: 3" [attr.aria-label]="t(ui.socials)">
       @for (s of socials; track s.url) {
-        <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="t(s.name)" [title]="t(s.name)"
+        <a [href]="s.url" [attr.target]="s.url.startsWith('http') ? '_blank' : null" rel="noopener" [attr.aria-label]="t(s.name)" [title]="t(s.name)"
            [style.--brand]="brand(s.icon)">
           <app-icon [name]="s.icon" />
         </a>

@@ -26,6 +26,8 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/inter/wght.css",
+              "@fontsource/space-grotesk/700.css",
               "src/styles.css"
             ]
           },

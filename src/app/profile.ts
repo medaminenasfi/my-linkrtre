@@ -18,12 +18,12 @@ export const PROFILE = {
   name: 'Mohamed Amine Nasfi',
   initials: 'MA',
   photo: 'avatar.jpg', // in the "public" folder: replace that file to change your photo
-  stack: 'MERN · Angular',
+  stack: 'React · Next.js · NestJS · Flutter', // same key tech as the portfolio
   available: true, // shows the green "Open to freelance" badge
   role: {
-    en: 'Full-Stack Developer',
-    fr: 'Développeur Full-Stack',
-    ar: 'مطوّر Full-Stack',
+    en: 'Full-Stack & Mobile Developer',
+    fr: 'Développeur Full-Stack & Mobile',
+    ar: 'مطوّر Full-Stack وتطبيقات الجوال',
   } as Text,
   /** shown on the back of the intro card, under your role (from the portfolio) */
   tag: {
