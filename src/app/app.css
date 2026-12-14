@@ -105,6 +105,13 @@
   animation-delay: calc(0.4s + var(--d) * 0.09s);
 }
 @keyframes ch-up { from { transform: translateY(110%); } }
+.front .mono { direction: ltr; } /* keep "MA." in order in Arabic too */
+/* portfolio signature dot: yellow, thin dark outline so it shows on the white card */
+.front .dot {
+  color: #e5fa53;
+  -webkit-text-stroke: 1.5px #11141b;
+  paint-order: stroke fill;
+}
 
 .front .tag {
   font-size: 11px;
@@ -154,7 +161,34 @@
 
 .flipped .back-avatar { animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both; }
 .flipped .back h2 { animation: fade-up 0.5s ease 0.7s both; }
+.back .back-tag {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #eceef3;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--accent) 80%, var(--accent-2));
+}
+:host-context([dir="rtl"]) .back .back-tag { font-family: inherit; font-size: 12px; }
+/* portfolio signature "MA.dev": same as the portfolio logo, yellow dot on dark */
+.back .brand {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 14px;
+  direction: ltr;
+  padding: 4px 9px 5px;
+  border-radius: 8px;
+  background: #11141b;
+  color: #f4f3ef;
+  font: 700 13px/1 "Space Grotesk", "Arial Narrow", system-ui, sans-serif;
+  letter-spacing: -0.07em;
+}
+.back .brand b { color: #e5fa53; }
+
 .flipped .back p { animation: fade-up 0.5s ease 0.8s both; }
+.flipped .back .back-tag { animation: fade-up 0.5s ease 0.9s both; }
+.flipped .back .brand { animation: fade 0.5s ease 1s both; }
 @keyframes pop { from { transform: scale(0.5); opacity: 0; } }
 @keyframes fade-up { from { transform: translateY(8px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
@@ -414,13 +448,15 @@ footer { display: flex; justify-content: center; margin-top: 36px; }
     transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
     color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
 }
-.credit strong {
-  font-weight: 700;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent)) 0 0 / 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* same signature as the portfolio logo: yellow dot (olive on the light theme, like the portfolio) */
+.credit .sig {
+  font: 700 13px/1 "Space Grotesk", "Arial Narrow", system-ui, sans-serif;
+  letter-spacing: -0.07em;
+  color: var(--text);
 }
+.credit .sig b { color: #e5fa53; }
+:host-context([data-theme="light"]) .credit .sig b { color: #879a10; }
+.credit .sig b { display: inline-block; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .credit app-icon { font-size: 12px; transition: transform 0.2s ease; }
 .credit:hover {
   color: var(--text);
@@ -428,8 +464,7 @@ footer { display: flex; justify-content: center; margin-top: 36px; }
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent);
 }
-.credit:hover strong { animation: shimmer 1.2s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
+.credit:hover .sig b { transform: scale(1.6); }
 .credit:active { transform: scale(0.94); transition-duration: 0.1s; }
 .credit:hover app-icon { transform: translate(2px, -2px); }
 

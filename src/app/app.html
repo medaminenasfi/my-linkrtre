@@ -13,6 +13,7 @@
               @for (ch of profile.initials.split(''); track $index) {
                 <span class="ch" [style.--d]="$index">{{ ch }}</span>
               }
+              <span class="ch dot" [style.--d]="profile.initials.length">.</span>
             </div>
             <div class="tag">{{ t(profile.role) }}</div>
             <div class="bar"><i></i></div>
@@ -24,7 +25,10 @@
             </div>
             <div class="back-text">
               <h2>{{ profile.name }}</h2>
-              <p>{{ t(profile.role) }}</p>            </div>
+              <p>{{ t(profile.role) }}</p>
+              <div class="back-tag">{{ t(profile.tag) }}</div>
+            </div>
+            <div class="brand" aria-hidden="true">{{ profile.initials }}<b>.</b>dev</div>
           </div>
         </div>
       </div>
@@ -95,7 +99,7 @@
 
   <footer class="reveal" style="--i: 9">
     <a class="credit" [href]="creditUrl" target="_blank" rel="noopener">
-      {{ t(ui.credit) }} <strong dir="ltr">MA.dev</strong>
+      {{ t(ui.credit) }} <strong class="sig" dir="ltr">{{ profile.initials }}<b>.</b>dev</strong>
       <app-icon name="arrow" />
     </a>
   </footer>

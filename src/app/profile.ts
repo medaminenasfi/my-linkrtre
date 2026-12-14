@@ -25,6 +25,12 @@ export const PROFILE = {
     fr: 'Développeur Full-Stack',
     ar: 'مطوّر Full-Stack',
   } as Text,
+  /** shown on the back of the intro card, under your role (from the portfolio) */
+  tag: {
+    en: 'Engineering digital products from concept to production.',
+    fr: 'Des produits digitaux, du concept à la production.',
+    ar: 'أطوّر منتجات رقمية من الفكرة إلى الإطلاق.',
+  } as Text,
   bio: {
     en: 'Turning coffee into code and bugs into features.',
     fr: 'Je transforme le café en code et les bugs en fonctionnalités.',
@@ -60,7 +66,7 @@ export const LINKS: LinkItem[] = [
       fr: 'Projets, études de cas & expérience',
       ar: 'مشاريع، دراسات حالة وخبرات',
     },
-    url: 'https://mohamedamine-portfolio.onrender.com',
+    url: 'https://mohamedamine-dev.onrender.com',
     icon: 'portfolio',
   },
   {
